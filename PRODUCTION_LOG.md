@@ -863,3 +863,64 @@ a red flag, not good news.
   - `vbfW_qq_pt100to200_lhe_v3p2_bib1666_ccnotag`: array 52932521 (88 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p2_bib1666_ccnotag/`
   - `vbfZ_qq_pt100to200_lhe_v3p2_bib1666_ccnotag`: array 52932522 (124 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p2_bib1666_ccnotag/`
   - `vbfZ_qq_pt200to300_lhe_v3p2_bib1666_ccnotag`: array 52932523 (72 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p2_bib1666_ccnotag/`
+
+## 2026-12-01 19:58:38 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 833 -e 1000 --first-event 0 --events-per-job 5 --calo-coning --mem 24G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p2_bib833_cc`: array 53747271 (200 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p2_bib833_cc/`
+
+## 2026-12-01 19:58:39 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 833 -e 1000 --first-event 0 --events-per-job 5 --tagveto-coning --mem 24G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt500_lhe_v3p2_bib833_ccnotag`: array 53747283 (200 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt500_lhe_v3p2_bib833_ccnotag/`
+  - `vbfW_qq_pt500_lhe_v3p2_bib833_ccnotag`: array 53747286 (200 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt500_lhe_v3p2_bib833_ccnotag/`
+  - `vbfZ_qq_pt500_lhe_v3p2_bib833_ccnotag`: array 53747290 (200 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt500_lhe_v3p2_bib833_ccnotag/`
+
+## 2026-12-01 19:58:41 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 833 -e 500 --first-event 0 --events-per-job 5 --tagveto-coning --mem 24G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt100to200_lhe_v3p2_bib833_ccnotag`: array 53747312 (100 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt100to200_lhe_v3p2_bib833_ccnotag/`
+  - `vbfW_qq_pt100to200_lhe_v3p2_bib833_ccnotag`: array 53747313 (100 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p2_bib833_ccnotag/`
+  - `vbfZ_qq_pt100to200_lhe_v3p2_bib833_ccnotag`: array 53747314 (100 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p2_bib833_ccnotag/`
+  - `vbfZ_qq_pt200to300_lhe_v3p2_bib833_ccnotag`: array 53747315 (100 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p2_bib833_ccnotag/`
+  - `vbfZ_qq_pt300to400_lhe_v3p2_bib833_ccnotag`: array 53747316 (100 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt300to400_lhe_v3p2_bib833_ccnotag/`
+  - `vbfZ_qq_pt400to500_lhe_v3p2_bib833_ccnotag`: array 53747317 (100 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt400to500_lhe_v3p2_bib833_ccnotag/`
+
+## 2026-12-01 19:58:42 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 833 -e 500 --first-event 0 --events-per-job 2 --tagveto-coning --mem 24G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p2_bib833_ccnotag`: array 53747328 (250 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p2_bib833_ccnotag/`
+  - `vbfW_qq_pt0to100_lhe_v3p2_bib833_ccnotag`: array 53747330 (250 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p2_bib833_ccnotag/`
+  - `vbfZ_qq_pt0to100_lhe_v3p2_bib833_ccnotag`: array 53747331 (250 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p2_bib833_ccnotag/`
+
+## 2026-12-01 19:58:42 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 167 -e 1000 --first-event 0 --events-per-job 25 --calo-coning --mem 10G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p2_bib167_cc`: array 53747337 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p2_bib167_cc/`
+
+## 2026-12-01 19:58:42 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 167 -e 1000 --first-event 0 --events-per-job 25 --tagveto-coning --mem 10G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt500_lhe_v3p2_bib167_ccnotag`: array 53747344 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt500_lhe_v3p2_bib167_ccnotag/`
+  - `vbfW_qq_pt500_lhe_v3p2_bib167_ccnotag`: array 53747347 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt500_lhe_v3p2_bib167_ccnotag/`
+  - `vbfZ_qq_pt500_lhe_v3p2_bib167_ccnotag`: array 53747348 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt500_lhe_v3p2_bib167_ccnotag/`
+
+## 2026-12-01 19:58:43 — submit_bib.py BIB digi+reco
+- commit: `30ca63a95a3be8b39462c1573863c7ef14a40e4d` (clean)
+- params: `--bib 167 -e 500 --first-event 0 --events-per-job 25 --tagveto-coning --mem 10G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p2_bib167_ccnotag`: array 53747352 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p2_bib167_ccnotag/`
+  - `vbfW_qq_pt0to100_lhe_v3p2_bib167_ccnotag`: array 53747353 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p2_bib167_ccnotag/`
+  - `vbfZ_qq_pt0to100_lhe_v3p2_bib167_ccnotag`: array 53747354 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p2_bib167_ccnotag/`
+  - `vbfH_bb_pt100to200_lhe_v3p2_bib167_ccnotag`: array 53747355 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt100to200_lhe_v3p2_bib167_ccnotag/`
+  - `vbfW_qq_pt100to200_lhe_v3p2_bib167_ccnotag`: array 53747356 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p2_bib167_ccnotag/`
+  - `vbfZ_qq_pt100to200_lhe_v3p2_bib167_ccnotag`: array 53747357 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p2_bib167_ccnotag/`
+  - `vbfZ_qq_pt200to300_lhe_v3p2_bib167_ccnotag`: array 53747358 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p2_bib167_ccnotag/`
+  - `vbfZ_qq_pt300to400_lhe_v3p2_bib167_ccnotag`: array 53747359 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt300to400_lhe_v3p2_bib167_ccnotag/`
+  - `vbfZ_qq_pt400to500_lhe_v3p2_bib167_ccnotag`: array 53747360 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt400to500_lhe_v3p2_bib167_ccnotag/`
