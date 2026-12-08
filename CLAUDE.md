@@ -217,6 +217,20 @@ What changed, and what it means here:
   files** as that v3.2 production (v3.2 used N = 2 for ZH at 100 %, 5 at 50 %, 25 at 10 %; the
   rows are in `PRODUCTION_LOG.md`). That makes v3.2 and v3.3 twins event by event.
 
+**Validated 2026-12-08** on 1-event smoke tests (`/cmsuf/.../mucoll/smoke_v3p3/`):
+- **No BIB:** ZH event 0, DIGI then `--reco-only`, reproduces v3.2. Clusters, tracks, PFOs and
+  jets are identical to v3.2 in number and within 0.03 GeV in energy.
+- **Tag-veto coning:** VBF event 0 at 10 % BIB runs with the rebuilt `k4ext`.
+- **100 % BIB, paired with v3.2** (same event and seed, `_cc`):
+  - Every tracker overlay collection is identical, so the BIB draw is the same.
+  - Cost: 17 min DIGI, 24.6 GB RSS, 2.2 GB digi file.
+  - ECal Rec is identical: its hits all sit within ~1 ns.
+  - HCal Rec energy inside Pandora's [-0.3, 10] ns window rises from 5276 to 8324 GeV
+    (barrel) and from 7852 to 11954 GeV (endcap), all detector, before coning. The added
+    energy is BIB arriving 5–10 ns after the IP light, which v3.2 cut.
+  - So **v3.2 under-counted HCal BIB, and its BIB results are optimistic.**
+  - The muon system is now overlaid: `MuonEndcapHits` goes from 17 to 20221.
+
 The worktree is `../mucoll-slurm-v3.3`, kept separate so the v3.2 tree stays as it produced
 the v3.2 samples.
 
