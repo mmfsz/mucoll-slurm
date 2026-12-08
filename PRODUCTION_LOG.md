@@ -924,3 +924,33 @@ a red flag, not good news.
   - `vbfZ_qq_pt200to300_lhe_v3p2_bib167_ccnotag`: array 53747358 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p2_bib167_ccnotag/`
   - `vbfZ_qq_pt300to400_lhe_v3p2_bib167_ccnotag`: array 53747359 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt300to400_lhe_v3p2_bib167_ccnotag/`
   - `vbfZ_qq_pt400to500_lhe_v3p2_bib167_ccnotag`: array 53747360 (20 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt400to500_lhe_v3p2_bib167_ccnotag/`
+
+## 2026-12-08 15:56:17 — submit_bib.py BIB digi+reco
+- commit: `5b1115c9eed2b0158d846e6857c9ace4472cdfad` (clean)
+- params: `--bib 1666 -e 1 --first-event 0 --events-per-job 1 --split --keep-digi --calo-coning --mem 40G --cpus 2 --seed-group 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib1666_cc`: array 54694028 (1 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib1666_cc/`
+
+## 2026-12-08 15:56:23 — submit_bib.py BIB digi+reco
+- commit: `5b1115c9eed2b0158d846e6857c9ace4472cdfad` (clean)
+- params: `--bib 1666 -e 1999 --first-event 1 --events-per-job 1 --split --keep-digi --calo-coning --mem 40G --cpus 2 --seed-group 2 --throttle 200 --dependency afterok:54694028`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib1666_cc`: array 54694030 (1999 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib1666_cc/`
+
+## 2026-12-08 15:56:23 — submit_bib.py BIB digi+reco
+- commit: `5b1115c9eed2b0158d846e6857c9ace4472cdfad` (clean)
+- params: `--bib 833 -e 2000 --first-event 0 --events-per-job 5 --split --keep-digi --calo-coning --mem 24G --cpus 2 --dependency afterok:54694028`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib833_cc`: array 54694031 (400 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib833_cc/`
+
+## 2026-12-08 15:56:23 — submit_bib.py BIB digi+reco
+- commit: `5b1115c9eed2b0158d846e6857c9ace4472cdfad` (clean)
+- params: `--bib 167 -e 2000 --first-event 0 --events-per-job 25 --split --keep-digi --calo-coning --mem 12G --cpus 2 --dependency afterok:54694028`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib167_cc`: array 54694032 (80 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib167_cc/`
+
+## 2026-12-08 15:56:23 — submit_bib.py BIB digi
+- commit: `5b1115c9eed2b0158d846e6857c9ace4472cdfad` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --digi-only --calo-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib0_cc`: array 54694033 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib0_cc/`
