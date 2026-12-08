@@ -2,7 +2,7 @@
 
 ## Overview
 
-Slurm batch framework for running the full muon collider simulation chain on **HiPerGator (HPG)**. Runs inside an Apptainer container with a Spack-managed software stack — by default the MAIA **v3.2** image unpacked on CVMFS, so there is no `.sif` to pull or keep in sync. (Branch `v3.2_bib`; see the v3.2 migration note below. `maia-v3.1` keeps the v3.1 workflow.)
+Slurm batch framework for running the full muon collider simulation chain on **HiPerGator (HPG)**. Runs inside an Apptainer container with a Spack-managed software stack — by default the MAIA **v3.3** image unpacked on CVMFS, so there is no `.sif` to pull or keep in sync. (Branch `v3.3`; see the v3.3 migration note below. `v3.2_bib` keeps the v3.2 workflow, `maia-v3.1` the v3.1 one.)
 
 **Repo**: `git@github.com:mmfsz/mucoll-slurm.git` (`origin`) — this **`maia-v3.1`** branch
 is where the v3.1 workflow lives; `leblanc-lab/mucoll-slurm` (`upstream`) has no such
@@ -139,13 +139,13 @@ squeue -u $USER
 - spack + Whizard paths live **only** in `scripts/setup.sh` + `lib/env.sh`, and both now
   *discover* their targets rather than hardcode a spack hash — an image bump needs no edit.
 - Container image: named **only** in `lib/image.sh`, default
-  `/cvmfs/unpacked.cern.ch/ghcr.io/muoncollidersoft/mucoll-sim-ubuntu24:v3.2-amd64`.
+  `/cvmfs/unpacked.cern.ch/ghcr.io/muoncollidersoft/mucoll-sim-ubuntu24:v3.3-amd64`.
   Override with `MUCOLL_IMAGE=/path/to/mucoll-sim.sif` — no code edit needed.
 - Spack stack: loaded via the image's own `/opt/setup_mucoll.sh`, so it follows the image
-  automatically (v3.2 = `mucoll-stack-3.2`). Whizard 3.1.7; geometry MAIA_v0.
+  automatically (v3.3 = `mucoll-stack-3.3`). Whizard 3.1.7; geometry MAIA_v0.
 - Benchmarks: `MuonColliderSoft/mucoll-benchmarks`, cloned **with submodules** to
-  `mucoll-benchmarks-v3.2/` at tag `v3.2` (`f1d1cdd`, MAIAConfig `8831727`). Override with
-  `MUCOLL_BENCHMARKS`.
+  `mucoll-benchmarks-v3.3/` at `main@2ec281e` (2026-12-01; there is no `v3.3` tag), which pins
+  MAIAConfig `fe88da9`. Override with `MUCOLL_BENCHMARKS`.
 - **DIGI/RECO need `-n $NEVENTS`**. The config package's `Common/steering.py:89` declares
   `build_application(..., evt_max=10)` and neither `digi_steer.py` nor `reco_steer.py` passes
   it, so without `-n` every job digitises and reconstructs only the **first 10 events** of
@@ -184,6 +184,41 @@ squeue -u $USER
   corrupted SIM ROOT output (`basket's WriteBuffer failed` / missing `podio_metadata`) is not
   a risk at ~10 jobs/node. `submit.py` re-injects `SLURM_JOB_ID` via `apptainer --env` (since
   `--cleanenv` strips it).
+
+### MAIA v3.3 migration (2026-12-08)
+
+The reason to move is a BIB timing bug in v3.2's overlay, fixed by
+[k4FWCore#459](https://github.com/key4hep/k4FWCore/pull/459) (k4FWCore `main@739ff78` in
+v3.3). `OverlayTiming` cut every hit on its time minus the time of flight from the IP,
+except the **background calorimeter** hits, which it cut on their absolute time. Signal and
+BIB in the same calorimeter collection therefore saw windows shifted by up to the time of
+flight to the cell (~5 ns at 1.5 m) against MAIAConfig's [-0.5, 15] ns. Every v3.2 BIB
+sample has the wrong BIB in its calorimeters. Trackers were already right.
+
+What changed, and what it means here:
+- **The fix acts at DIGI.** SIM and the BIB library are untouched, and k4geo is still
+  00-27, so the `_v3p1` SIM is reused as in v3.2. Output is `<KEY>_v3p3_bib<N>…`.
+- **MAIAConfig `8831727` → `fe88da9` is required.** k4ActsTracking 00-08 ships only
+  `MAIA_v0_gen3_material_map.json.zst` (maps made with 00-07 no longer load), and the v3.2
+  config points RECO at the old `.json`, which the v3.3 image does not have. `fe88da9` also changes the DIGI:
+  - the Yoke is now overlaid (it was not in v3.2);
+  - `KeepAllHitContributions = False`: a calorimeter hit keeps only its in-window
+    contributions, so its energy no longer includes out-of-window BIB.
+  A v3.2 → v3.3 difference is therefore the timing fix *plus* these two.
+- **RECO options new in `fe88da9`:** `--pandoraCalibration default` (the opt-in Pandora
+  theta-energy calibration, tables in `MAIAConfig/Calibration/`, off by default). MAIAConfig
+  `main` (`0b0860e`) adds new-BIB CKF seeding and `--doCaloTruthLinks`; those change only RECO.
+- **Other image changes:** EDM4hep 1.3 → 1.3.1, k4Reco `c0a8ef1` → `c52c07b` (ConformalTracking
+  fixes), DD4hep (separate seeds for primaries and simulation), ACTS. `pythia/` and `k4ext/`
+  were rebuilt.
+- **New in this tree:** `submit_bib.py --digi-only` writes `digi_output_e<entry>.edm4hep.root`
+  and no RECO; `bib_digireco.sh --reco-only` reconstructs such a file later. `--seed-group N`
+  seeds each event as a production with N events per task did, so it draws the **same BIB
+  files** as that v3.2 production (v3.2 used N = 2 for ZH at 100 %, 5 at 50 %, 25 at 10 %; the
+  rows are in `PRODUCTION_LOG.md`). That makes v3.2 and v3.3 twins event by event.
+
+The worktree is `../mucoll-slurm-v3.3`, kept separate so the v3.2 tree stays as it produced
+the v3.2 samples.
 
 ### MAIA v3.2 migration (2026-11-20)
 
@@ -231,7 +266,7 @@ The worktree is `../mucoll-slurm-v3.2`, kept separate so that v3.1 jobs queued f
     and entry.
   - Pass `--doOverlayFull` to RECO too. Its only effect there is to drop the hit
     collections (>1 GB/event with BIB).
-  - The Yoke is not overlaid.
+  - The Yoke is not overlaid in v3.2; it is from v3.3 (MAIAConfig `fe88da9`).
   - **Set time and memory limits from the tail, never from the first tasks to finish** (those
     are the fast events). At 100 % BIB, 10 h per 2 events lost 30 % of the VBF pt500 events and
     12 h lost 30 % of vbfH pt0to100, and the loss depends on the boson's eta, so a production
@@ -251,7 +286,8 @@ The worktree is `../mucoll-slurm-v3.2`, kept separate so that v3.1 jobs queued f
   `pythia/`, rebuild after every image bump.
 - **A 100 % BIB digi event is ~2.3 GB compressed.** ROOT's default TTreeCache then overflows
   a 32-bit int and `TTree::GetEntry` throws `std::bad_alloc`, so `--split` RECO writes
-  `TTreeCache.Size: 0` to `./.rootrc`. Production (single process) never writes digi.
+  `TTreeCache.Size: 0` to `./.rootrc` (as does `--reco-only`). Production (single process)
+  never writes digi unless `--digi-only` asks for it.
 
 ### MAIA v3.1 migration (2026-08-17)
 

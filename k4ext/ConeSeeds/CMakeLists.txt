@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(ConeSeeds LANGUAGES CXX)
 
-# Built inside the MAIA v3.2 container against its spack stack (see k4ext/build.sh).
+# Built inside the MAIA v3.3 container against its spack stack (see k4ext/build.sh).
 find_package(Gaudi REQUIRED)
 find_package(k4FWCore REQUIRED)
 find_package(EDM4HEP REQUIRED)

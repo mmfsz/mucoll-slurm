@@ -7,12 +7,19 @@ a sample is entry i % 50 of sim job i // 50 (the _v3p1 productions are 100 jobs 
 --bib 0. One SLURM array task processes --events-per-job consecutive entries of one
 sim file.
 
-Output: <samples_base>/<KEY>_v3p2_bib<N>[_cc|_ccnotag][_tc][_<tag>]/job_<simjob>/reco_output_e<entry>.edm4hep.root
+Output: <samples_base>/<KEY>_v3p3_bib<N>[_cc|_ccnotag][_tc][_<tag>]/job_<simjob>/reco_output_e<entry>.edm4hep.root
+        (digi_output_e<entry>.edm4hep.root with --digi-only)
+
+The overlay draws its BIB files from (RandSeed, event number, run number), and RandSeed is
+the seed of the task's first event. --seed-group N gives every event the seed it had in a
+production run with N events per task, so it draws the same BIB files as there: pass the
+--events-per-job of the v3.2 production to pair v3.3 with v3.2 event by event.
 
 Examples:
   python scripts/submit_bib.py -s vbfZ_qq_pt500_lhe --bib 1666 -e 5 --events-per-job 5 --split --dry-run
   python scripts/submit_bib.py -s vbfH_bb_pt500_lhe ZH_bbbb_lhe --bib 0 -e 100 --events-per-job 10
   python scripts/submit_bib.py -s ZH_bbbb_lhe --bib-frac 0.1 -e 900 --first-event 100 --throttle 50
+  python scripts/submit_bib.py -s ZH_bbbb_lhe --bib 833 -e 1000 --events-per-job 1 --seed-group 5 --calo-coning --digi-only
 """
 import argparse
 import os
@@ -36,7 +43,7 @@ BIB_DIR = Path(os.environ.get("MUCOLL_BIB", "/blue/avery/share/mucol/bib/BIB_v9"
 FULL_BIB = 1666          # files per beam = 100 % of a bunch crossing (MAIAConfig default)
 SIM_EVENTS_PER_JOB = 50  # events per sim file in the _v3p1 productions
 SIM_TAG = "v3p1"         # the SIM being reused
-OUT_TAG = "v3p2"         # the release doing DIGI+RECO
+OUT_TAG = "v3p3"         # the release doing DIGI+RECO
 
 
 def parse_args():
@@ -54,6 +61,11 @@ def parse_args():
                    help=f"events per array task; must divide {SIM_EVENTS_PER_JOB}")
     p.add_argument("--split", action="store_true", help="separate DIGI and RECO (benchmarking)")
     p.add_argument("--keep-digi", action="store_true", help="with --split, keep the digi file")
+    p.add_argument("--digi-only", action="store_true",
+                   help="DIGI only: write digi_output_e<entry>.edm4hep.root, no RECO (~2.2 GB/event at 100 %% BIB)")
+    p.add_argument("--seed-group", type=int, default=None, metavar="N",
+                   help="seed every event as in a production with N events per task (default: "
+                        "--events-per-job), to draw the same BIB files as that production")
     p.add_argument("--keep-hits", action="store_true", help="keep hit collections in the reco output")
     p.add_argument("--calo-coning", action="store_true", help="--doCaloConing")
     p.add_argument("--tagveto-coning", action="store_true",
@@ -94,13 +106,14 @@ def seed(key, simjob, entry):
     return zlib.crc32(f"{key}:{simjob}:{entry}".encode()) & 0x7FFFFFFF
 
 
-def done_events(out_dir):
-    """Global indices of the events in out_dir, from the entries of each reco file."""
+def done_events(out_dir, stage="reco"):
+    """Global indices of the events in out_dir, from the entries of each <stage> file."""
     import uproot
     done = set()
-    for f in sorted(out_dir.glob("job_*/reco_output_e*.edm4hep.root")):
+    prefix = f"{stage}_output_e"
+    for f in sorted(out_dir.glob(f"job_*/{prefix}*.edm4hep.root")):
         first = SIM_EVENTS_PER_JOB * int(f.parent.name[len("job_"):]) \
-            + int(f.name[len("reco_output_e"):].split(".")[0])
+            + int(f.name[len(prefix):].split(".")[0])
         try:
             n = uproot.open(f)["events"].num_entries
         except Exception as e:
@@ -143,6 +156,14 @@ def main():
     if SIM_EVENTS_PER_JOB % epj or args.first_event % epj or args.nevents % epj:
         sys.exit(f"ERROR: --events-per-job must divide {SIM_EVENTS_PER_JOB}, "
                  "--first-event and -e")
+    if args.missing is not None and args.seed_group is not None:
+        sys.exit("ERROR: --missing already sets the seed group; drop --seed-group")
+    group = args.missing or args.seed_group or epj
+    if SIM_EVENTS_PER_JOB % group or group % epj:
+        sys.exit(f"ERROR: --seed-group must divide {SIM_EVENTS_PER_JOB} and be a multiple of "
+                 "--events-per-job")
+    if args.digi_only and (args.split or args.keep_digi or args.keep_hits):
+        sys.exit("ERROR: --digi-only excludes --split, --keep-digi and --keep-hits")
     if n_bib > 0:
         for beam in ("sim_mp", "sim_mm"):
             n = len(list((BIB_DIR / beam).glob("*.root")))
@@ -157,6 +178,7 @@ def main():
     suffix = f"bib{n_bib}" + ("_cc" if args.calo_coning else "_ccnotag" if args.tagveto_coning else "") \
         + ("_tc" if args.tracker_coning else "") + (f"_{args.tag}" if args.tag else "")
     flags = [f for f, on in (("--split", args.split), ("--keep-digi", args.keep_digi),
+                             ("--digi-only", args.digi_only),
                              ("--keep-hits", args.keep_hits),
                              ("--calo-coning", args.calo_coning),
                              ("--tagveto-coning", args.tagveto_coning),
@@ -181,7 +203,8 @@ def main():
                 continue
             if held:
                 print(f"  {key}: {len(held)} event(s) held by running tasks, not resubmitted")
-            done = done_events(out_base / f"{key}_{OUT_TAG}_{suffix}") | held
+            done = done_events(out_base / f"{key}_{OUT_TAG}_{suffix}",
+                               "digi" if args.digi_only else "reco") | held
         for first in range(args.first_event, args.first_event + args.nevents, epj):
             if first in done:
                 continue
@@ -212,7 +235,7 @@ def main():
         # A resubmission gets its own table: the original one may still be read by jobs.
         stamp = f"_missing_{time.strftime('%Y%m%d_%H%M%S')}" if args.missing is not None else ""
         table = log_dir / f"bib_{label}_e{args.first_event}{stamp}.tasks"
-        task_seed = lambda simjob, entry: seed(key, simjob, entry - entry % (args.missing or 1))
+        task_seed = lambda simjob, entry: seed(key, simjob, entry - entry % group)
         if not args.dry_run:
             table.write_text("".join(
                 f"{sim} {entry} {task_seed(simjob, entry)} {out_dir}/job_{simjob}\n"
@@ -261,13 +284,14 @@ apptainer exec --cleanenv --env SLURM_JOB_ID=$SLURM_JOB_ID \\
         params = (f"--bib {n_bib} -e {args.nevents} --first-event {args.first_event} "
                   f"--events-per-job {epj} {' '.join(flags)} --mem {args.mem} --cpus {args.cpus}"
                   + (f" --missing {args.missing}" if args.missing is not None else "")
+                  + (f" --seed-group {args.seed_group}" if args.seed_group is not None else "")
                   + (f" --throttle {args.throttle}" if args.throttle else "")
                   + (f" --dependency {args.dependency}" if args.dependency else ""))
         lines = [f"- params: `{params.strip()}`  (BIB `{BIB_DIR}`, SIM `{SIM_TAG}` reused)",
                  "- production:"]
         for label, (jobid, n) in submitted.items():
             lines.append(f"  - `{label}`: array {jobid} ({n} tasks) → `{out_base / label}/`")
-        sha, dirty = provlog.append("submit_bib.py BIB digi+reco", lines)
+        sha, dirty = provlog.append(f"submit_bib.py BIB {'digi' if args.digi_only else 'digi+reco'}", lines)
         print(f"\nLogged to PRODUCTION_LOG.md (commit {sha[:12]}{', DIRTY tree!' if dirty else ''}).")
 
 

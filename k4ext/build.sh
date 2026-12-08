@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the k4ext Gaudi components against the container's spack stack. Run INSIDE the
-# MAIA image (v3.2); rebuild after every image bump, like pythia/. Installs to k4ext/install/.
+# MAIA image (v3.3); rebuild after every image bump, like pythia/. Installs to k4ext/install/.
 set -e
 K="$(cd "$(dirname "$0")" && pwd)"
 source "$K/../lib/env.sh"

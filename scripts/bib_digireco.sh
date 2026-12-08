@@ -6,11 +6,16 @@
 # 0 = no overlay, the no-BIB twin of the same events). SIM is reused untouched — BIB
 # enters only at digitisation, so every BIB event has a no-BIB twin.
 #
+# With --reco-only, SIM_FILE is instead a digi file written by --digi-only, BIB_N only
+# decides whether the hit collections are dropped, and SEED is unused.
+#
 # Options:
 #   --split            run digi_steer.py then reco_steer.py (per-stage timing and
 #                      memory, for benchmarking); default is the single-process
 #                      digi_reco_steer.py, which never writes the ~1 GB/event digi file
 #   --keep-digi        with --split, also keep the digi file
+#   --digi-only        run digi_steer.py only and keep the digi file (no RECO)
+#   --reco-only        run reco_steer.py only, on a digi file from --digi-only
 #   --keep-hits        keep the hit collections in the reco output (--keepEverything)
 #   --calo-coning      --doCaloConing (truth cone, 0.6 rad, before the BIB selection)
 #   --tracker-coning   --doTrackerConing (truth helix cones, 30 mm)
@@ -20,15 +25,18 @@
 # Each k4run is wrapped to print a "STAGE <name> wall_s=… maxrss_gb=… rc=…" line,
 # which scripts/bib_bench_summary.py parses. Run inside the container. Output:
 #   <OUT_DIR>/reco_output_e<FIRST>.edm4hep.root   (moved in only after its event count checks out)
+#   <OUT_DIR>/digi_output_e<FIRST>.edm4hep.root   (--digi-only, same check)
 set -e
 
 SIM=$1; FIRST=$2; NEV=$3; OUT_DIR=$4; BIB_N=$5; SEED=$6
 shift 6 || { echo "usage: $0 SIM FIRST NEV OUT_DIR BIB_N SEED [options]" >&2; exit 2; }
-SPLIT=0; KEEP_DIGI=0; KEEP_HITS=0; TAGVETO=0; CONING=(); RECO_CONING=()
+SPLIT=0; KEEP_DIGI=0; DIGI_ONLY=0; RECO_ONLY=0; KEEP_HITS=0; TAGVETO=0; CONING=(); RECO_CONING=()
 while [ $# -gt 0 ]; do
     case $1 in
         --split) SPLIT=1 ;;
         --keep-digi) KEEP_DIGI=1 ;;
+        --digi-only) DIGI_ONLY=1 ;;
+        --reco-only) RECO_ONLY=1 ;;
         --keep-hits) KEEP_HITS=1 ;;
         --calo-coning) CONING+=(--doCaloConing) ;;
         --tagveto-coning) TAGVETO=1; CONING+=(--doCaloConing) ;;
@@ -38,9 +46,10 @@ while [ $# -gt 0 ]; do
     shift
 done
 [ -f "$SIM" ] || { echo "ERROR: no such sim file: $SIM" >&2; exit 2; }
+[ $((SPLIT + DIGI_ONLY + RECO_ONLY)) -le 1 ] || { echo "ERROR: --split, --digi-only and --reco-only exclude each other" >&2; exit 2; }
 
 SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-BENCH="${MUCOLL_BENCHMARKS:-$(dirname "$SCRIPT_DIR")/mucoll-benchmarks-v3.2}"
+BENCH="${MUCOLL_BENCHMARKS:-$(dirname "$SCRIPT_DIR")/mucoll-benchmarks-v3.3}"
 GEO="${MUCOLL_GEOMETRY:-MAIA_v0}"
 BIB_DIR="${MUCOLL_BIB:-/blue/avery/share/mucol/bib/BIB_v9}"
 CPUS="${SLURM_CPUS_PER_TASK:-1}"
@@ -99,9 +108,36 @@ EOF
 }
 
 COMMON=(-n "$NEV" --IOSvc.FirstEventEntry "$FIRST")
+# Number of events in an EDM4hep file (empty if unreadable).
+nevents() {
+    python3 -c "
+from podio.reading import get_reader
+print(len(get_reader('$1').get('events')))" 2>/dev/null
+}
+
 echo "=== bib_digireco: $SIM entries [$FIRST, $((FIRST + NEV))) BIB_N=$BIB_N seed=$SEED" \
-     "split=$SPLIT coning=[${CONING[*]}] tagveto=$TAGVETO cpus=$CPUS host=$(hostname) ==="
-if [ "$SPLIT" = 1 ]; then
+     "split=$SPLIT digi_only=$DIGI_ONLY reco_only=$RECO_ONLY coning=[${CONING[*]}] tagveto=$TAGVETO" \
+     "cpus=$CPUS host=$(hostname) ==="
+if [ "$DIGI_ONLY" = 1 ]; then
+    stage digi k4run "$DIGI_STEER" "${COMMON[@]}" --RandSeed "$SEED" \
+        "${OVERLAY[@]}" "${CONING[@]}" \
+        --inputFiles "$SIM" --outputFile digi.edm4hep.root --histoFile digi_histos.root
+    echo "STAGE_SIZE digi_mb=$(( $(stat -c %s digi.edm4hep.root) / 1048576 ))"
+    n=$(nevents "$WORK/digi.edm4hep.root")
+    echo "  digi: $n events"
+    [ "$n" = "$NEV" ] || { echo "ERROR: digi has $n events, expected $NEV" >&2; exit 3; }
+    mkdir -p "$OUT_DIR"
+    mv digi.edm4hep.root "$OUT_DIR/digi_output_e${FIRST}.edm4hep.root"
+    echo "Wrote $OUT_DIR/digi_output_e${FIRST}.edm4hep.root"
+    exit 0
+elif [ "$RECO_ONLY" = 1 ]; then
+    # See the --split branch for the TTreeCache. The digi file holds only its own NEV
+    # events, so RECO starts at entry 0; FIRST only names the output.
+    echo "TTreeCache.Size: 0" > .rootrc
+    stage reco k4run "$CONFIG/reco_steer.py" -n "$NEV" \
+        "${SLIM[@]}" "${RECO_CONING[@]}" --TrackingThreads "$CPUS" \
+        --inputFiles "$SIM" --outputFile reco.edm4hep.root --histoFile reco_histos.root
+elif [ "$SPLIT" = 1 ]; then
     stage digi k4run "$DIGI_STEER" "${COMMON[@]}" --RandSeed "$SEED" \
         "${OVERLAY[@]}" "${CONING[@]}" \
         --inputFiles "$SIM" --outputFile digi.edm4hep.root --histoFile digi_histos.root
@@ -121,9 +157,7 @@ else
 fi
 echo "STAGE_SIZE reco_mb=$(( $(stat -c %s reco.edm4hep.root) / 1048576 ))"
 
-n=$(python3 -c "
-from podio.reading import get_reader
-print(len(get_reader('$WORK/reco.edm4hep.root').get('events')))" 2>/dev/null)
+n=$(nevents "$WORK/reco.edm4hep.root")
 echo "  reco: $n events"
 [ "$n" = "$NEV" ] || { echo "ERROR: reco has $n events, expected $NEV" >&2; exit 3; }
 
