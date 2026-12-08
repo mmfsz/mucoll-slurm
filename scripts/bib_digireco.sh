@@ -13,7 +13,8 @@
 #   --split            run digi_steer.py then reco_steer.py (per-stage timing and
 #                      memory, for benchmarking); default is the single-process
 #                      digi_reco_steer.py, which never writes the ~1 GB/event digi file
-#   --keep-digi        with --split, also keep the digi file
+#   --keep-digi        with --split, also keep the digi file (saved as soon as DIGI
+#                      succeeds, so a failed RECO can be redone from it with --reco-only)
 #   --digi-only        run digi_steer.py only and keep the digi file (no RECO)
 #   --reco-only        run reco_steer.py only, on a digi file from --digi-only
 #   --keep-hits        keep the hit collections in the reco output (--keepEverything)
@@ -142,6 +143,16 @@ elif [ "$SPLIT" = 1 ]; then
         "${OVERLAY[@]}" "${CONING[@]}" \
         --inputFiles "$SIM" --outputFile digi.edm4hep.root --histoFile digi_histos.root
     echo "STAGE_SIZE digi_mb=$(( $(stat -c %s digi.edm4hep.root) / 1048576 ))"
+    if [ "$KEEP_DIGI" = 1 ]; then
+        n=$(nevents "$WORK/digi.edm4hep.root")
+        echo "  digi: $n events"
+        [ "$n" = "$NEV" ] || { echo "ERROR: digi has $n events, expected $NEV" >&2; exit 3; }
+        # Copied under a hidden name and renamed, so a partial copy is never taken for output.
+        mkdir -p "$OUT_DIR"
+        cp digi.edm4hep.root "$OUT_DIR/.digi_output_e${FIRST}.tmp"
+        mv "$OUT_DIR/.digi_output_e${FIRST}.tmp" "$OUT_DIR/digi_output_e${FIRST}.edm4hep.root"
+        echo "Wrote $OUT_DIR/digi_output_e${FIRST}.edm4hep.root"
+    fi
     # A 100 % BIB digi event is ~2.3 GB compressed. ROOT sizes its default TTreeCache to
     # the entry, overflows a 32-bit int and throws std::bad_alloc on the first read, so
     # turn the cache off for RECO (ROOT reads ./.rootrc; we are in $WORK).
@@ -163,5 +174,4 @@ echo "  reco: $n events"
 
 mkdir -p "$OUT_DIR"
 mv reco.edm4hep.root "$OUT_DIR/reco_output_e${FIRST}.edm4hep.root"
-[ "$KEEP_DIGI" = 1 ] && [ -f digi.edm4hep.root ] && mv digi.edm4hep.root "$OUT_DIR/digi_output_e${FIRST}.edm4hep.root"
 echo "Wrote $OUT_DIR/reco_output_e${FIRST}.edm4hep.root"
