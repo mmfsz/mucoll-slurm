@@ -954,3 +954,33 @@ a red flag, not good news.
 - params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --digi-only --calo-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `ZH_bbbb_lhe_v3p3_bib0_cc`: array 54694033 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib0_cc/`
+
+## 2026-12-09 14:45:07 — submit_bib.py BIB digi+reco
+- commit: `3624693bb8222e8629bdc618d1d308a2489e34dd` (clean)
+- params: `--bib 1666 -e 1 --first-event 0 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 54876535 (1 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-09 14:45:14 — submit_bib.py BIB digi+reco
+- commit: `3624693bb8222e8629bdc618d1d308a2489e34dd` (clean)
+- params: `--bib 1666 -e 500 --first-event 0 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1 --dependency afterok:54876535`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 54876556 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-09 14:45:15 — submit_bib.py BIB digi+reco
+- commit: `3624693bb8222e8629bdc618d1d308a2489e34dd` (clean)
+- params: `--bib 1666 -e 500 --first-event 500 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1 --dependency afterok:54876535`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 54876564 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-09 14:45:15 — submit_bib.py BIB digi+reco
+- commit: `3624693bb8222e8629bdc618d1d308a2489e34dd` (clean)
+- params: `--bib 1666 -e 500 --first-event 1000 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1 --dependency afterok:54876535`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 54876567 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-09 14:45:15 — submit_bib.py BIB digi+reco
+- commit: `3624693bb8222e8629bdc618d1d308a2489e34dd` (clean)
+- params: `--bib 1666 -e 500 --first-event 1500 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1 --dependency afterok:54876535`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 54876571 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag/`
