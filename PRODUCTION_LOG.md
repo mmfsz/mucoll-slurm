@@ -984,3 +984,35 @@ a red flag, not good news.
 - params: `--bib 1666 -e 500 --first-event 1500 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1 --dependency afterok:54876535`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 54876571 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-09 14:55 — v3.3 VBF BIB production: plan, limits, canary on `avery`, feeder (manual)
+- Samples, in submission (= priority) order: vbfH_bb/vbfW_qq/vbfZ_qq pt0to100, the same three
+  pt100to200, then vbfZ_qq pt200to300, pt300to400, pt400to500, pt500 (`_lhe`). N = 2000 each,
+  `--tagveto-coning` (`_ccnotag`). BIB 1666/833/167: `--split`, **no** `--keep-digi` (no
+  calibration re-RECO is planned for the BIB samples). BIB 0: `--digi-only` (RECO waits for the
+  cluster calibrations).
+- Seeds pair with v3.2: 1666 one event per task with `--seed-group` = the v3.2 events per job
+  (1: pt0to100, Z pt300to400, Z pt400to500; 2: pt100to200, Z pt200to300, Z pt500); 833 two events
+  per task for pt0to100, five otherwise; 167 25; 0 50. Checked before submitting, for all 40
+  sample x level: the `--dry-run` first seeds and the seed of every event of the v3.2 range
+  (0-499, 0-999 for pt500) equal the v3.2 task tables. `--missing` must be given that seed group
+  (2, not 1, for the seed-group-2 samples at 1666).
+- Limits (`--time` does not appear in the params lines): 1666 40G / 96 h / 2 CPU; 833 24G / 48 h;
+  167 12G / 24 h; 0 8G / 4 h / 1 CPU; qos avery-b. 1666 is submitted in 500-event chunks.
+- Canary 54876535 (vbfZ_qq_pt0to100 event 0, 100 %) moved avery-b → avery before starting: it was
+  pending on Priority behind ~2950 avery-b tasks of another group user. Stage 1 so far: vbfH_bb
+  pt0to100 1666, arrays 54876556 / 54876564 / 54876567 / 54876571, all `afterok:54876535`; the
+  queue cap stops the rest.
+- Feeder + watcher: SLURM job `v3p3_vbf_driver` (first 54877389, qos avery, 1 CPU, 4G),
+  `output/bib_debug/v3p3_vbf/driver.py` (not in the repo; plan in `plan.py`, log `driver.log`,
+  status `status.md`, state `state.json`). Not a nohup process: it would die with the interactive
+  job. Each instance queues its successor with `--dependency=afterany:<itself>`, so it survives its
+  time limit, a crash and the end of the session. It feeds the next unit when queued jobs + unit
+  <= 2900; when a sample x level drains it counts events with uproot and resubmits the missing
+  ones with `--missing <seed group>` (OOM: 1.5x memory; TIMEOUT at the full 96 h: qos avery,
+  7 days), at most 3 rounds, then flags it. If the canary fails it cancels the dependents and halts.
+  `touch .../STOP` pauses it.
+- Maintenance 2026-12-15 05:00 → 12-17 23:59 (all nodes): only inside the window where a full
+  limit would overlap it, the driver sets TimeMin on pending arrays (1666 24 h, 833 12 h, 167 6 h)
+  so tasks can still start with the time left; those that time out are rerun with `--missing`.
+  Removed again otherwise, so backfill never shortens limits at random.
