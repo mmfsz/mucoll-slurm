@@ -1084,3 +1084,29 @@ a red flag, not good news.
   calibrated RECO) are untouched. Seeds as those (seed group 50); ZH table checked row by row.
 - QOS `avery` (own 10001-job limit, free CPUs), 8G / 12 h / 1 CPU. The v3.3 VBF feeder counts
   these tasks towards its 2900 fill cap, so it pauses feeding until they drain.
+
+## 2026-12-11 16:37:56 — submit_bib.py BIB digi
+- commit: `1811093d9bc2c5c240102384fa253ae90e06826e` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --digi-only --tagveto-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfW_qq_pt0to100_lhe_v3p3_bib0_ccnotag`: array 55323403 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p3_bib0_ccnotag/`
+  - `vbfZ_qq_pt0to100_lhe_v3p3_bib0_ccnotag`: array 55323404 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib0_ccnotag/`
+  - `vbfH_bb_pt100to200_lhe_v3p3_bib0_ccnotag`: array 55323405 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt100to200_lhe_v3p3_bib0_ccnotag/`
+  - `vbfW_qq_pt100to200_lhe_v3p3_bib0_ccnotag`: array 55323406 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p3_bib0_ccnotag/`
+  - `vbfZ_qq_pt100to200_lhe_v3p3_bib0_ccnotag`: array 55323407 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p3_bib0_ccnotag/`
+  - `vbfZ_qq_pt200to300_lhe_v3p3_bib0_ccnotag`: array 55323408 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p3_bib0_ccnotag/`
+  - `vbfZ_qq_pt300to400_lhe_v3p3_bib0_ccnotag`: array 55323409 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt300to400_lhe_v3p3_bib0_ccnotag/`
+  - `vbfZ_qq_pt400to500_lhe_v3p3_bib0_ccnotag`: array 55323410 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt400to500_lhe_v3p3_bib0_ccnotag/`
+  - `vbfZ_qq_pt500_lhe_v3p3_bib0_ccnotag`: array 55323411 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt500_lhe_v3p3_bib0_ccnotag/`
+
+## 2026-12-11 16:45 — v3.3 VBF no-BIB `--digi-only` moved off the avery-b feed onto `avery` (manual)
+- The no-BIB digi-only units (input of the calibrated no-BIB RECO) were last in the feeder's strict
+  avery-b order, i.e. weeks away. They take ~1 min per 50 events, so they now run on QOS `avery`.
+- Feeder driver 54877595 stopped with SIGUSR1 (successor 54881036 held meanwhile); the 9 remaining
+  units submitted by hand above (arrays 55323403–55323411, same flags and limits as the feeder:
+  `--bib 0 --events-per-job 50 --tagveto-coning --digi-only`, 8G / 4 h / 1 CPU) and recorded in the
+  feeder's `state.json` (backup `state.json.bak_20261211_bib0avery`); successor released, started
+  as 54881036 and treats them as submitted.
+- vbfH_bb_pt0to100 no-BIB `--missing` round 1 (array 55289957, 50 one-event tasks, pending): QOS
+  avery-b → avery in place.
+- driver.py: `--missing` reruns of the no-BIB label now always go to `avery`.
