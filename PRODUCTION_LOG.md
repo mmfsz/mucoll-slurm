@@ -1021,3 +1021,9 @@ a red flag, not good news.
 - Canary 54876535 (vbfZ_qq_pt0to100_lhe event 0, 100 % BIB): digi 0.45 h / 23.7 GB, reco 28.87 h / 25.8 GB.
 - 100 % limits 40G/96:00:00 -> 40G/96:00:00 (auto rule: canary peak RSS 25.8 GB + 14 GB (v3.2 tail excess)).
 - Updated in place (pending tasks): none needed.
+
+## 2026-12-11 01:15:34 — submit_bib.py BIB digi+reco
+- commit: `f08c877311cc505e59f493ba4c8de271c37e6c00` (clean)
+- params: `--bib 833 -e 2000 --first-event 0 --events-per-job 2 --split --tagveto-coning --mem 24G --cpus 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib833_ccnotag`: array 55219920 (1000 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib833_ccnotag/`
