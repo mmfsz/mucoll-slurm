@@ -1121,3 +1121,8 @@ a red flag, not good news.
   as driver 55323683. It no longer feeds, recovers or validates no-BIB. Backups `plan.py.bak_20261211`,
   `driver.py.bak_20261211`, `state.json.bak_20261211_drop_bib0`.
 - Unchanged: the uncalibrated no-BIB DIGI+RECO `_nocalib` (55321337–55321348).
+
+## 2026-12-11 17:00 — v3.3 no-BIB digi-only outputs deleted (manual)
+- Deleted (user decision, 215 GB, digi only, no RECO): `ZH_bbbb_lhe_v3p3_bib0_cc/` and the 8 VBF
+  `*_v3p3_bib0_ccnotag/` dirs. The calibrated no-BIB sample will re-run DIGI from SIM with the same
+  seeds, which reproduces them. Task tables and logs in `logs/` are kept as provenance.
