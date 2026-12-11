@@ -1054,3 +1054,33 @@ a red flag, not good news.
 
 ## 2026-12-11 14:46 — v3.3 VBF vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag: --missing round 1 (driver)
 - 50 events missing (previous states {'COMPLETED': 39, 'FAILED': 1, 'TIMEOUT_full': 0}): array 55289957, 8G / 04:00:00 / qos avery-b, seed group 50.
+
+## 2026-12-11 16:22:17 — submit_bib.py BIB digi+reco
+- commit: `f71b3f7e62ea4e682dc39de55f2ca695e9f42060` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --calo-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib0_cc_nocalib`: array 55321337 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib0_cc_nocalib/`
+
+## 2026-12-11 16:22:18 — submit_bib.py BIB digi+reco
+- commit: `f71b3f7e62ea4e682dc39de55f2ca695e9f42060` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --tagveto-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321338 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfW_qq_pt0to100_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321339 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfZ_qq_pt0to100_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321341 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfH_bb_pt100to200_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321342 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt100to200_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfW_qq_pt100to200_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321343 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfZ_qq_pt100to200_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321344 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfZ_qq_pt200to300_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321345 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfZ_qq_pt300to400_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321346 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt300to400_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfZ_qq_pt400to500_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321347 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt400to500_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfZ_qq_pt500_lhe_v3p3_bib0_ccnotag_nocalib`: array 55321348 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt500_lhe_v3p3_bib0_ccnotag_nocalib/`
+
+## 2026-12-11 16:30 — v3.3 no-BIB DIGI+RECO without calibration, `_nocalib` (manual)
+- Purpose: no-BIB twins for one-to-one comparison with the v3.3 BIB samples, which are
+  reconstructed without the Pandora calibration. ZH + the 10 VBF samples of the v3.3 BIB
+  production, 2000 events each, `--split` (the same RECO path as the BIB samples), no `--keep-digi`.
+- Separate `_nocalib` output dirs, so the `--digi-only` no-BIB productions (kept for the later
+  calibrated RECO) are untouched. Seeds as those (seed group 50); ZH table checked row by row.
+- QOS `avery` (own 10001-job limit, free CPUs), 8G / 12 h / 1 CPU. The v3.3 VBF feeder counts
+  these tasks towards its 2900 fill cap, so it pauses feeding until they drain.
