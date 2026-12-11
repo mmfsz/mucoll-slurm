@@ -1126,3 +1126,47 @@ a red flag, not good news.
 - Deleted (user decision, 215 GB, digi only, no RECO): `ZH_bbbb_lhe_v3p3_bib0_cc/` and the 8 VBF
   `*_v3p3_bib0_ccnotag/` dirs. The calibrated no-BIB sample will re-run DIGI from SIM with the same
   seeds, which reproduces them. Task tables and logs in `logs/` are kept as provenance.
+
+## 2026-12-11 17:27:36 — submit_bib.py BIB digi+reco
+- commit: `a5686d74e054422e535eb5974aae317bbd9704ce` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --calo-coning --pandora-calib /blue/avery/m.mazza/projects/muoncollider/mucoll-slurm-v3.3/calibration/v3.3_pandoraClusters_extended --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `ZH_bbbb_lhe_v3p3_bib0_cc_calib`: array 55327792 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/ZH_bbbb_lhe_v3p3_bib0_cc_calib/`
+
+## 2026-12-11 17:27:36 — submit_bib.py BIB digi+reco
+- commit: `a5686d74e054422e535eb5974aae317bbd9704ce` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --tagveto-coning --pandora-calib /blue/avery/m.mazza/projects/muoncollider/mucoll-slurm-v3.3/calibration/v3.3_pandoraClusters_extended --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag_calib`: array 55327793 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfW_qq_pt0to100_lhe_v3p3_bib0_ccnotag_calib`: array 55327794 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfZ_qq_pt0to100_lhe_v3p3_bib0_ccnotag_calib`: array 55327795 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfH_bb_pt100to200_lhe_v3p3_bib0_ccnotag_calib`: array 55327796 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt100to200_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfW_qq_pt100to200_lhe_v3p3_bib0_ccnotag_calib`: array 55327797 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfZ_qq_pt100to200_lhe_v3p3_bib0_ccnotag_calib`: array 55327798 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfZ_qq_pt200to300_lhe_v3p3_bib0_ccnotag_calib`: array 55327799 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt200to300_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfZ_qq_pt300to400_lhe_v3p3_bib0_ccnotag_calib`: array 55327800 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt300to400_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfZ_qq_pt400to500_lhe_v3p3_bib0_ccnotag_calib`: array 55327801 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt400to500_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfZ_qq_pt500_lhe_v3p3_bib0_ccnotag_calib`: array 55327802 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt500_lhe_v3p3_bib0_ccnotag_calib/`
+
+## 2026-12-11 17:45 — v3.3 no-BIB DIGI+RECO with the Pandora calibration, `_calib` (manual)
+- Purpose: the calibrated twin of `_nocalib` (55321337–55321348). ZH + the same 10 VBF samples,
+  2000 events each, identical settings (`--bib 0 --events-per-job 50 --split`, no `--keep-digi`),
+  so the two differ only by the calibration in RECO.
+- Calibration: G. Penn's v3.3 Pandora-cluster tables, `extended_to_beamline` variant, committed in
+  `calibration/v3.3_pandoraClusters_extended/` (`a5686d7`; source and sha256 in its README).
+  `--pandora-calib` passes them to `--pandoraCalibration` and adds
+  `--PandoraPFANew.MinCleanHitEnergy 1e9`. MAIAConfig sets ECal→had 1.38, HCal→had 1.25 and
+  soft compensation off, and adds the two plugins to a temporary copy of the XML. No shared file
+  in `mucoll-benchmarks-v3.3/` was changed.
+- Seeds: all 11 task tables (440 rows: sim file, entry, seed) are identical to `_nocalib`'s,
+  except for the output dir.
+- Smoke test, 1 event each (ZH event 0 `--calo-coning`, vbfZ_qq_pt500 event 0
+  `--tagveto-coning`), jobs 55327239/55327240 → `/cmsuf/.../mucoll/smoke_v3p3/E_calib_{ZH,vbfZpt500}/`:
+  - the four "loaded"/"Read … theta-energy calibration" lines and the constants
+    (1.38 / 1.25 / 0.0 / MinCleanHitEnergy 1e9) are in the log; no ERROR lines;
+  - DIGI is the same as in `_nocalib`: every calorimeter Rec-hit collection, `AllTracks` and
+    MCParticles are bit-identical on event 0;
+  - Pandora changed. ZH clusters 177 → 181 and ΣE 8648 → 8125 GeV, PFO ΣE 3249 → 3565 GeV.
+    vbfZ clusters 60 → 60 and ΣE 3003 → 2913 GeV, PFO ΣE 1294 → 1331 GeV;
+  - cost: ZH RECO 121 s and 2.1 GB for 1 event.
+- QOS `avery`, 8G / 4 h / 1 CPU (the `_nocalib` tail: ZH 49 min, VBF 8 min, 2.9 GB).
