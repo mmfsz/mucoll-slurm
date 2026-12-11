@@ -1110,3 +1110,14 @@ a red flag, not good news.
 - vbfH_bb_pt0to100 no-BIB `--missing` round 1 (array 55289957, 50 one-event tasks, pending): QOS
   avery-b → avery in place.
 - driver.py: `--missing` reruns of the no-BIB label now always go to `avery`.
+
+## 2026-12-11 16:50 — v3.3 VBF no-BIB `--digi-only` cancelled; no-BIB dropped from the feeder (manual)
+- User decision: the calibrated no-BIB sample will be made as DIGI+RECO in one go (separate
+  production), so the no-BIB `--digi-only` inputs are no longer needed.
+- Cancelled: arrays 55323403–55323411 (9 VBF samples) and the vbfH_bb_pt0to100 rerun 55289957.
+  Digi files already written (ZH complete, vbfH_bb_pt0to100 39/40, a few of the cancelled arrays) are
+  left on disk, not deleted.
+- Feeder: `plan.LEVELS = (1666, 833, 167)`; its level-0 units moved to `state["dropped"]`; restarted
+  as driver 55323683. It no longer feeds, recovers or validates no-BIB. Backups `plan.py.bak_20261211`,
+  `driver.py.bak_20261211`, `state.json.bak_20261211_drop_bib0`.
+- Unchanged: the uncalibrated no-BIB DIGI+RECO `_nocalib` (55321337–55321348).
