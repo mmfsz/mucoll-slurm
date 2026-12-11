@@ -1045,3 +1045,12 @@ a red flag, not good news.
 - params: `--bib 1666 -e 500 --first-event 0 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 55273989 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-11 14:46:51 — submit_bib.py BIB digi
+- commit: `d2a0a9a88a3bdcd8dda99f5b27eb6c4e4704aa71` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 1 --digi-only --tagveto-coning --mem 8G --cpus 1 --missing 50`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag`: array 55289957 (50 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag/`
+
+## 2026-12-11 14:46 — v3.3 VBF vbfH_bb_pt0to100_lhe_v3p3_bib0_ccnotag: --missing round 1 (driver)
+- 50 events missing (previous states {'COMPLETED': 39, 'FAILED': 1, 'TIMEOUT_full': 0}): array 55289957, 8G / 04:00:00 / qos avery-b, seed group 50.
