@@ -1170,3 +1170,30 @@ a red flag, not good news.
     vbfZ clusters 60 → 60 and ΣE 3003 → 2913 GeV, PFO ΣE 1294 → 1331 GeV;
   - cost: ZH RECO 121 s and 2.1 GB for 1 event.
 - QOS `avery`, 8G / 4 h / 1 CPU (the `_nocalib` tail: ZH 49 min, VBF 8 min, 2.9 GB).
+
+## 2026-12-11 — `_calib` validated (manual)
+- 55327792–55327802: 440/440 tasks COMPLETED. Every log has both Pandora "Read … theta-energy
+  calibration" lines.
+- ERROR lines: only `Failed to extract a track` (5017 NOT_INITIALIZED + 34 INVALID_PARAMETER) and
+  `Unknown exception processing muon hit` (42). The counts are identical to `_nocalib`'s, sample by
+  sample. Tracking runs before Pandora, on the same DIGI. No other ERROR lines, and no `.err`
+  output beyond the usual scratch WARN.
+- uproot, paired file by file with `_nocalib` (event number, MCParticles count, ΣE of each
+  calorimeter Rec-hit collection, `AllTracks` count):
+
+| sample | events | unreadable | DIGI = `_nocalib` | clusters c/n | ΣE_cl c/n | median ΣE_cl c/n | ΣE_PFO c/n | events with ΣE_cl changed |
+|---|---|---|---|---|---|---|---|---|
+| ZH_bbbb_lhe `_cc` | 2000 | 0 | 2000/2000 | 1.007 | 0.971 | 0.968 | 1.054 | 100% |
+| vbfH_bb_pt0to100 | 2000 | 0 | 2000/2000 | 1.009 | 1.239 | 1.301 | 1.152 | 100% |
+| vbfW_qq_pt0to100 | 2000 | 0 | 2000/2000 | 1.009 | 1.194 | 1.262 | 1.129 | 100% |
+| vbfZ_qq_pt0to100 | 2000 | 0 | 2000/2000 | 1.009 | 1.205 | 1.280 | 1.136 | 100% |
+| vbfH_bb_pt100to200 | 2000 | 0 | 2000/2000 | 1.008 | 1.141 | 1.212 | 1.099 | 100% |
+| vbfW_qq_pt100to200 | 2000 | 0 | 2000/2000 | 1.007 | 1.107 | 1.164 | 1.080 | 100% |
+| vbfZ_qq_pt100to200 | 2000 | 0 | 2000/2000 | 1.009 | 1.109 | 1.168 | 1.080 | 100% |
+| vbfZ_qq_pt200to300 | 2000 | 0 | 2000/2000 | 1.010 | 1.076 | 1.121 | 1.062 | 100% |
+| vbfZ_qq_pt300to400 | 2000 | 0 | 2000/2000 | 1.009 | 1.066 | 1.102 | 1.062 | 100% |
+| vbfZ_qq_pt400to500 | 2000 | 0 | 2000/2000 | 1.008 | 1.058 | 1.081 | 1.063 | 100% |
+| vbfZ_qq_pt500 | 2000 | 0 | 2000/2000 | 1.008 | 1.029 | 1.042 | 1.054 | 100% |
+
+- The calibration is on in every event. Cluster energy rises at low boson pT (+20–30%) and falls to
+  −3% at ZH; the cluster count goes up by ~1%. This is a production check, not a closure test.
