@@ -1016,3 +1016,8 @@ a red flag, not good news.
   limit would overlap it, the driver sets TimeMin on pending arrays (1666 24 h, 833 12 h, 167 6 h)
   so tasks can still start with the time left; those that time out are rerun with `--missing`.
   Removed again otherwise, so backfill never shortens limits at random.
+
+## 2026-12-10 20:15 — v3.3 VBF canary done; 100 % limits (driver)
+- Canary 54876535 (vbfZ_qq_pt0to100_lhe event 0, 100 % BIB): digi 0.45 h / 23.7 GB, reco 28.87 h / 25.8 GB.
+- 100 % limits 40G/96:00:00 -> 40G/96:00:00 (auto rule: canary peak RSS 25.8 GB + 14 GB (v3.2 tail excess)).
+- Updated in place (pending tasks): none needed.
