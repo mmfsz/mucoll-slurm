@@ -208,6 +208,13 @@ What changed, and what it means here:
 - **RECO options new in `fe88da9`:** `--pandoraCalibration default` (the opt-in Pandora
   theta-energy calibration, tables in `MAIAConfig/Calibration/`, off by default). MAIAConfig
   `main` (`0b0860e`) adds new-BIB CKF seeding and `--doCaloTruthLinks`; those change only RECO.
+  - **Do not use `default`:** the shipped tables are old Marlin-era ones. The v3.3 Pandora-cluster
+    tables (G. Penn, 2026-12-10) are committed in `calibration/v3.3_pandoraClusters_extended/`
+    (README there: source, checksums, what the option sets). Apply them with
+    `submit_bib.py --pandora-calib calibration/v3.3_pandoraClusters_extended --tag calib`
+    (`bib_digireco.sh --pandora-calib DIR`). This passes the two table paths to
+    `--pandoraCalibration`, plus `--PandoraPFANew.MinCleanHitEnergy 1e9`, which the tables need
+    and MAIAConfig does not set. It changes RECO only and touches no shared file.
 - **Other image changes:** EDM4hep 1.3 → 1.3.1, k4Reco `c0a8ef1` → `c52c07b` (ConformalTracking
   fixes), DD4hep (separate seeds for primaries and simulation), ACTS. `pythia/` and `k4ext/`
   were rebuilt.

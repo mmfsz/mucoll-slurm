@@ -20,6 +20,8 @@ Examples:
   python scripts/submit_bib.py -s vbfH_bb_pt500_lhe ZH_bbbb_lhe --bib 0 -e 100 --events-per-job 10
   python scripts/submit_bib.py -s ZH_bbbb_lhe --bib-frac 0.1 -e 900 --first-event 100 --throttle 50
   python scripts/submit_bib.py -s ZH_bbbb_lhe --bib 833 -e 1000 --events-per-job 1 --seed-group 5 --calo-coning --digi-only
+  python scripts/submit_bib.py -s ZH_bbbb_lhe --bib 0 -e 2000 --events-per-job 50 --split --calo-coning \
+      --pandora-calib calibration/v3.3_pandoraClusters_extended --tag calib
 """
 import argparse
 import os
@@ -72,6 +74,10 @@ def parse_args():
                    help="--doCaloConing without cones around the hard-process tag muons/neutrinos "
                         "(k4ext HardProcessTagVeto; output suffix _ccnotag)")
     p.add_argument("--tracker-coning", action="store_true", help="--doTrackerConing")
+    p.add_argument("--pandora-calib", type=Path, default=None, metavar="DIR",
+                   help="RECO with the Pandora theta-energy calibration tables in DIR "
+                        "(ecal_/hadronic_theta_energy_calib.json, e.g. "
+                        "calibration/v3.3_pandoraClusters_extended); needs --tag")
     p.add_argument("--tag", default=None, help="suffix for the output dir (e.g. bench)")
     p.add_argument("--time", default="24:00:00")
     p.add_argument("--mem", default="64G")
@@ -171,6 +177,15 @@ def main():
                 sys.exit(f"ERROR: {BIB_DIR / beam} has {n} files, need >= {n_bib}")
     WORKER.chmod(0o755)
 
+    if args.pandora_calib is not None:
+        if args.digi_only:
+            sys.exit("ERROR: --pandora-calib acts on RECO; --digi-only has none")
+        if not args.tag:
+            sys.exit("ERROR: --pandora-calib needs --tag, so the output dir differs from the uncalibrated one")
+        args.pandora_calib = args.pandora_calib.resolve()
+        for t in ("ecal", "hadronic"):
+            if not (args.pandora_calib / f"{t}_theta_energy_calib.json").is_file():
+                sys.exit(f"ERROR: no {args.pandora_calib}/{t}_theta_energy_calib.json")
     if args.tagveto_coning and args.calo_coning:
         sys.exit("ERROR: --tagveto-coning already implies calorimeter coning; drop --calo-coning")
     if args.tagveto_coning and not (SLURM_DIR / "k4ext" / "install").is_dir():
@@ -183,6 +198,8 @@ def main():
                              ("--calo-coning", args.calo_coning),
                              ("--tagveto-coning", args.tagveto_coning),
                              ("--tracker-coning", args.tracker_coning)) if on]
+    if args.pandora_calib is not None:
+        flags += ["--pandora-calib", str(args.pandora_calib)]
     out_base = samples_base()
 
     # Pre-flight: resolve every task of every sample before submitting anything.
@@ -242,7 +259,8 @@ def main():
                 for sim, simjob, entry in tasks))
         throttle = f"%{args.throttle}" if args.throttle else ""
         binds = " ".join(f"--bind {b}" for b in sorted({str(MUONCOLLIDER_DIR), str(out_base),
-                                                        str(sd), str(BIB_DIR)}))
+                                                        str(sd), str(BIB_DIR)}
+                                                       | ({str(args.pandora_calib)} if args.pandora_calib else set())))
         slurm = f"""#!/bin/bash
 #SBATCH --job-name=bib_{label}
 #SBATCH --output={log_dir}/bib_{label}_%A_%a.out

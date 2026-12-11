@@ -22,6 +22,10 @@
 #   --tracker-coning   --doTrackerConing (truth helix cones, 30 mm)
 #   --tagveto-coning   calorimeter coning as --calo-coning, but without cones around the
 #                      hard-process tag muons/neutrinos (steering/*_tagveto.py + k4ext)
+#   --pandora-calib DIR  Pandora theta-energy calibration in RECO, from the
+#                      ecal_/hadronic_theta_energy_calib.json tables in DIR
+#                      (--pandoraCalibration + MinCleanHitEnergy 1e9; see
+#                      calibration/*/README.md). Without it RECO is the v3.3 default
 #
 # Each k4run is wrapped to print a "STAGE <name> wall_s=… maxrss_gb=… rc=…" line,
 # which scripts/bib_bench_summary.py parses. Run inside the container. Output:
@@ -32,8 +36,10 @@ set -e
 SIM=$1; FIRST=$2; NEV=$3; OUT_DIR=$4; BIB_N=$5; SEED=$6
 shift 6 || { echo "usage: $0 SIM FIRST NEV OUT_DIR BIB_N SEED [options]" >&2; exit 2; }
 SPLIT=0; KEEP_DIGI=0; DIGI_ONLY=0; RECO_ONLY=0; KEEP_HITS=0; TAGVETO=0; CONING=(); RECO_CONING=()
+CALIB_DIR=""
 while [ $# -gt 0 ]; do
     case $1 in
+        --pandora-calib) CALIB_DIR=$2; shift ;;
         --split) SPLIT=1 ;;
         --keep-digi) KEEP_DIGI=1 ;;
         --digi-only) DIGI_ONLY=1 ;;
@@ -84,6 +90,18 @@ SLIM=()
 [ "$BIB_N" -gt 0 ] && SLIM=(--doOverlayFull)
 [ "$KEEP_HITS" = 1 ] && SLIM+=(--keepEverything)
 
+# Pandora theta-energy calibration (RECO only). MAIAConfig sends each table to its
+# branch by metadata.energy_basis and sets the constants it was trained with; the
+# tables also need Pandora's cluster hit cleaning off, which MAIAConfig does not set.
+CALIB=()
+if [ -n "$CALIB_DIR" ]; then
+    for t in ecal hadronic; do
+        [ -f "$CALIB_DIR/${t}_theta_energy_calib.json" ] || { echo "ERROR: no $CALIB_DIR/${t}_theta_energy_calib.json" >&2; exit 2; }
+    done
+    CALIB=(--pandoraCalibration "$CALIB_DIR/ecal_theta_energy_calib.json,$CALIB_DIR/hadronic_theta_energy_calib.json"
+           --PandoraPFANew.MinCleanHitEnergy 1e9)
+fi
+
 # Same scratch logic as redo_digireco.sh (HPG's /scratch/local/$SLURM_JOB_ID is not
 # writable; /tmp is a large node-local disk).
 base=/tmp
@@ -93,6 +111,9 @@ WORK="$base/bib_${SLURM_JOB_ID:-local}_$$"
 mkdir -p "$WORK"
 cd "$WORK"
 trap 'cd /; rm -rf "$WORK"' EXIT
+# MAIAConfig keeps its calibration-patched Pandora XML (mkstemp in $TMPDIR) after the
+# job and prints what it changed; keep it in $WORK so it goes with the job.
+[ ${#CALIB[@]} -gt 0 ] && export TMPDIR="$WORK"
 
 # Run a command, then report its wall time and the peak RSS of its process tree.
 stage() {
@@ -118,7 +139,7 @@ print(len(get_reader('$1').get('events')))" 2>/dev/null
 
 echo "=== bib_digireco: $SIM entries [$FIRST, $((FIRST + NEV))) BIB_N=$BIB_N seed=$SEED" \
      "split=$SPLIT digi_only=$DIGI_ONLY reco_only=$RECO_ONLY coning=[${CONING[*]}] tagveto=$TAGVETO" \
-     "cpus=$CPUS host=$(hostname) ==="
+     "pandora_calib=${CALIB_DIR:-off} cpus=$CPUS host=$(hostname) ==="
 if [ "$DIGI_ONLY" = 1 ]; then
     stage digi k4run "$DIGI_STEER" "${COMMON[@]}" --RandSeed "$SEED" \
         "${OVERLAY[@]}" "${CONING[@]}" \
@@ -136,7 +157,7 @@ elif [ "$RECO_ONLY" = 1 ]; then
     # events, so RECO starts at entry 0; FIRST only names the output.
     echo "TTreeCache.Size: 0" > .rootrc
     stage reco k4run "$CONFIG/reco_steer.py" -n "$NEV" \
-        "${SLIM[@]}" "${RECO_CONING[@]}" --TrackingThreads "$CPUS" \
+        "${SLIM[@]}" "${RECO_CONING[@]}" "${CALIB[@]}" --TrackingThreads "$CPUS" \
         --inputFiles "$SIM" --outputFile reco.edm4hep.root --histoFile reco_histos.root
 elif [ "$SPLIT" = 1 ]; then
     stage digi k4run "$DIGI_STEER" "${COMMON[@]}" --RandSeed "$SEED" \
@@ -159,11 +180,11 @@ elif [ "$SPLIT" = 1 ]; then
     echo "TTreeCache.Size: 0" > .rootrc
     # The digi file holds only the NEV processed events, so RECO starts at entry 0.
     stage reco k4run "$CONFIG/reco_steer.py" -n "$NEV" "${SLIM[@]}" "${RECO_CONING[@]}" \
-        --TrackingThreads "$CPUS" \
+        "${CALIB[@]}" --TrackingThreads "$CPUS" \
         --inputFiles digi.edm4hep.root --outputFile reco.edm4hep.root --histoFile reco_histos.root
 else
     stage digireco k4run "$DIGIRECO_STEER" "${COMMON[@]}" --RandSeed "$SEED" \
-        "${OVERLAY[@]}" "${SLIM[@]}" "${CONING[@]}" --TrackingThreads "$CPUS" \
+        "${OVERLAY[@]}" "${SLIM[@]}" "${CONING[@]}" "${CALIB[@]}" --TrackingThreads "$CPUS" \
         --inputFiles "$SIM" --outputFile reco.edm4hep.root --histoFile reco_histos.root
 fi
 echo "STAGE_SIZE reco_mb=$(( $(stat -c %s reco.edm4hep.root) / 1048576 ))"
