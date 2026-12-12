@@ -1289,3 +1289,9 @@ a red flag, not good news.
   OOM reruns go to 48G); 833 24G → **16G** (max 12.9 GB over 142 tasks). Updated in place on the
   pending tasks of 55273989, 55366832, 55413078 (32G) and 55219920 (16G); 54876571 had no pending tasks left.
 - Plan now 36 units (was 60).
+
+## 2026-12-12 14:28:56 — submit_bib.py BIB digi+reco
+- commit: `7f947cac3bdc92adb5069c508c39561243d6f9ae` (clean)
+- params: `--bib 1666 -e 500 --first-event 1500 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 55441445 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
