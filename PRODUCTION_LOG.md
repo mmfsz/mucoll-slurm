@@ -1197,3 +1197,28 @@ a red flag, not good news.
 
 - The calibration is on in every event. Cluster energy rises at low boson pT (+20–30%) and falls to
   −3% at ZH; the cluster count goes up by ~1%. This is a production check, not a closure test.
+
+## 2026-12-11 19:36:34 — submit_bib.py BIB digi+reco
+- commit: `14e4f1301a0317930083f80096effc5eb653c366` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --tagveto-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt500_lhe_v3p3_bib0_ccnotag_nocalib`: array 55345300 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt500_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfW_qq_pt500_lhe_v3p3_bib0_ccnotag_nocalib`: array 55345301 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt500_lhe_v3p3_bib0_ccnotag_nocalib/`
+
+## 2026-12-11 19:36:35 — submit_bib.py BIB digi+reco
+- commit: `14e4f1301a0317930083f80096effc5eb653c366` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --tagveto-coning --pandora-calib /blue/avery/m.mazza/projects/muoncollider/mucoll-slurm-v3.3/calibration/v3.3_pandoraClusters_extended --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt500_lhe_v3p3_bib0_ccnotag_calib`: array 55345302 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt500_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfW_qq_pt500_lhe_v3p3_bib0_ccnotag_calib`: array 55345303 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt500_lhe_v3p3_bib0_ccnotag_calib/`
+
+## 2026-12-11 — v3.3 no-BIB vbfH_bb_pt500 / vbfW_qq_pt500, `_nocalib` + `_calib` (manual)
+- Added to complete the VBF pT > 500 GeV set. vbfZ_qq_pt500 already has both twins, from
+  55321348 and 55327802. These two samples had no v3.3 output of any kind before this.
+- Same settings as the other VBF twins: `--tagveto-coning --bib 0 -e 2000 --events-per-job 50
+  --split`, QOS `avery`, 8G / 4 h / 1 CPU. `_calib` adds
+  `--pandora-calib calibration/v3.3_pandoraClusters_extended`.
+- The `_calib` and `_nocalib` task tables are identical except for the output dir (40 rows each,
+  seed group 50).
+- No separate smoke test: the code is unchanged since `a5686d7`, and both paths had just run
+  440/440 tasks cleanly, including vbfZ_qq_pt500 `--tagveto-coning`.
