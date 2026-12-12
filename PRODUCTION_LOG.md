@@ -1222,3 +1222,33 @@ a red flag, not good news.
   seed group 50).
 - No separate smoke test: the code is unchanged since `a5686d7`, and both paths had just run
   440/440 tasks cleanly, including vbfZ_qq_pt500 `--tagveto-coning`.
+
+## 2026-12-11 19:55:42 — submit_bib.py BIB digi+reco
+- commit: `734fe5fac4d8a888e9639bc9e2835a9d669c34b6` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --tagveto-coning --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt200to300_lhe_v3p3_bib0_ccnotag_nocalib`: array 55346598 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt200to300_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfH_bb_pt300to400_lhe_v3p3_bib0_ccnotag_nocalib`: array 55346599 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt300to400_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfH_bb_pt400to500_lhe_v3p3_bib0_ccnotag_nocalib`: array 55346600 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt400to500_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfW_qq_pt200to300_lhe_v3p3_bib0_ccnotag_nocalib`: array 55346601 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt200to300_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfW_qq_pt300to400_lhe_v3p3_bib0_ccnotag_nocalib`: array 55346602 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt300to400_lhe_v3p3_bib0_ccnotag_nocalib/`
+  - `vbfW_qq_pt400to500_lhe_v3p3_bib0_ccnotag_nocalib`: array 55346603 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt400to500_lhe_v3p3_bib0_ccnotag_nocalib/`
+
+## 2026-12-11 19:55:44 — submit_bib.py BIB digi+reco
+- commit: `734fe5fac4d8a888e9639bc9e2835a9d669c34b6` (clean)
+- params: `--bib 0 -e 2000 --first-event 0 --events-per-job 50 --split --tagveto-coning --pandora-calib /blue/avery/m.mazza/projects/muoncollider/mucoll-slurm-v3.3/calibration/v3.3_pandoraClusters_extended --mem 8G --cpus 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt200to300_lhe_v3p3_bib0_ccnotag_calib`: array 55346666 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt200to300_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfH_bb_pt300to400_lhe_v3p3_bib0_ccnotag_calib`: array 55346667 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt300to400_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfH_bb_pt400to500_lhe_v3p3_bib0_ccnotag_calib`: array 55346668 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt400to500_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfW_qq_pt200to300_lhe_v3p3_bib0_ccnotag_calib`: array 55346669 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt200to300_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfW_qq_pt300to400_lhe_v3p3_bib0_ccnotag_calib`: array 55346670 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt300to400_lhe_v3p3_bib0_ccnotag_calib/`
+  - `vbfW_qq_pt400to500_lhe_v3p3_bib0_ccnotag_calib`: array 55346671 (40 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt400to500_lhe_v3p3_bib0_ccnotag_calib/`
+
+## 2026-12-11 — v3.3 no-BIB vbfH_bb / vbfW_qq pt200to300, pt300to400, pt400to500: `_nocalib` + `_calib` (manual)
+- These six samples had no v3.3 output. With them, every `*_lhe_v3p1` SIM sample
+  (ZH + VBF H/W/Z, all pT bins) has both no-BIB twins, submitted or done.
+- Same settings as the other VBF twins: `--tagveto-coning --bib 0 -e 2000 --events-per-job 50
+  --split`, QOS `avery`, 8G / 4 h / 1 CPU. `_calib` adds
+  `--pandora-calib calibration/v3.3_pandoraClusters_extended`. Each sample's `_calib` and
+  `_nocalib` task tables are identical except for the output dir (40 rows, seed group 50).
