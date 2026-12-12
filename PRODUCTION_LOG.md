@@ -1277,3 +1277,15 @@ a red flag, not good news.
 - params: `--bib 1666 -e 500 --first-event 1000 --events-per-job 1 --split --tagveto-coning --mem 40G --cpus 2 --seed-group 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 55413078 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-12 11:35 — v3.3 VBF BIB production: scope cut + lower memory (manual)
+- Driver 55323683 stopped (SIGUSR1, successor 55324726 held), `plan.py`/`driver.py`/`state.json` edited
+  (backups `*.bak_20261212` in `output/bib_debug/v3p3_vbf/`), successor released.
+- Scope (user): vbfW_qq and vbfZ_qq at **100 % BIB only** for now; their 10 % / 50 % units had not been
+  submitted, so nothing was cancelled. vbfH_bb keeps 1666 / 833 / 167.
+- vbfZ_qq pt200to300 / 300to400 / 400to500 / pt500: **1000 events** (first 1000 seeds of the
+  2000-event plan, 2 × 500-event units); vbfZ pt0to100 and pt100to200 stay at 2000.
+- Memory: 1666 40G → **32G** (MaxRSS over 984 finished tasks: p50 22.9, p99 32.5, max 39.6 GB;
+  OOM reruns go to 48G); 833 24G → **16G** (max 12.9 GB over 142 tasks). Updated in place on the
+  pending tasks of 55273989, 55366832, 55413078 (32G) and 55219920 (16G); 54876571 had no pending tasks left.
+- Plan now 36 units (was 60).
