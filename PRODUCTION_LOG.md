@@ -1252,3 +1252,16 @@ a red flag, not good news.
   --split`, QOS `avery`, 8G / 4 h / 1 CPU. `_calib` adds
   `--pandora-calib calibration/v3.3_pandoraClusters_extended`. Each sample's `_calib` and
   `_nocalib` task tables are identical except for the output dir (40 rows, seed group 50).
+
+## 2026-12-11 — vbfH_bb / vbfW_qq pt500 `_nocalib` + `_calib` validated (manual)
+- 55345300–55345303: 160/160 tasks COMPLETED, 40 reco files per sample, and every `_calib` log has
+  both Pandora "Read … theta-energy calibration" lines.
+- ERROR lines are only the known Pandora kinds, identical calib vs nocalib: vbfH 346
+  `Failed to extract a track` (NOT_INITIALIZED) + 7 `Unknown exception processing muon hit`; vbfW 168
+  `Failed to extract a track`. No `.err` output beyond the usual scratch WARN.
+- uproot, paired file by file with `_nocalib`:
+
+| sample | events | unreadable | DIGI = `_nocalib` | clusters c/n | ΣE_cl c/n | median ΣE_cl c/n | ΣE_PFO c/n | events with ΣE_cl changed |
+|---|---|---|---|---|---|---|---|---|
+| vbfH_bb_pt500 | 2000 | 0 | 2000/2000 | 1.011 | 1.044 | 1.057 | 1.067 | 100 % |
+| vbfW_qq_pt500 | 2000 | 0 | 2000/2000 | 1.006 | 1.029 | 1.039 | 1.049 | 100 % |
