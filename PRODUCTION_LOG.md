@@ -1334,3 +1334,9 @@ a red flag, not good news.
 
 - With these, all 19 v3.3 no-BIB samples (ZH + VBF H/W/Z, every pT bin) have validated `_nocalib`
   and `_calib` twins, 2000 events each.
+
+## 2026-12-13 14:30:22 — submit_bib.py BIB digi+reco
+- commit: `cc10dbbc1b34b7fa718b1445f94d4c63d227ec41` (clean)
+- params: `--bib 1666 -e 500 --first-event 1500 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 55571720 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
