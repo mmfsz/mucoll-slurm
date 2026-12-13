@@ -1313,3 +1313,24 @@ a red flag, not good news.
 - params: `--bib 1666 -e 500 --first-event 1000 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 55536481 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-13 — vbfH_bb / vbfW_qq pt200to300, pt300to400, pt400to500 `_nocalib` + `_calib` validated (manual)
+- 55346598–55346603 (`_nocalib`) and 55346666–55346671 (`_calib`): 480/480 tasks COMPLETED, 40 reco
+  files per sample, and every `_calib` log has both Pandora "Read … theta-energy calibration" lines.
+- ERROR lines are only the known Pandora kinds, identical calib vs nocalib in every sample
+  (`Failed to extract a track` / `Unknown exception processing muon hit`): vbfH pt200to300 542/3,
+  pt300to400 456/3, pt400to500 376/4; vbfW pt200to300 351/1, pt300to400 278/3, pt400to500 232/0.
+  No `.err` output beyond the usual scratch WARN.
+- uproot, paired file by file with `_nocalib`:
+
+| sample | events | unreadable | DIGI = `_nocalib` | clusters c/n | ΣE_cl c/n | median ΣE_cl c/n | ΣE_PFO c/n | events with ΣE_cl changed |
+|---|---|---|---|---|---|---|---|---|
+| vbfH_bb_pt200to300 | 2000 | 0 | 2000/2000 | 1.009 | 1.097 | 1.153 | 1.076 | 100 % |
+| vbfH_bb_pt300to400 | 2000 | 0 | 2000/2000 | 1.009 | 1.077 | 1.123 | 1.069 | 100 % |
+| vbfH_bb_pt400to500 | 2000 | 0 | 2000/2000 | 1.010 | 1.072 | 1.104 | 1.071 | 100 % |
+| vbfW_qq_pt200to300 | 2000 | 0 | 2000/2000 | 1.008 | 1.080 | 1.130 | 1.063 | 100 % |
+| vbfW_qq_pt300to400 | 2000 | 0 | 2000/2000 | 1.008 | 1.064 | 1.096 | 1.061 | 100 % |
+| vbfW_qq_pt400to500 | 2000 | 0 | 2000/2000 | 1.009 | 1.056 | 1.080 | 1.060 | 100 % |
+
+- With these, all 19 v3.3 no-BIB samples (ZH + VBF H/W/Z, every pT bin) have validated `_nocalib`
+  and `_calib` twins, 2000 events each.
