@@ -1370,3 +1370,9 @@ a red flag, not good news.
 
 ## 2026-12-14 09:17 — v3.3 VBF vbfH_bb_pt0to100_lhe_v3p3_bib833_ccnotag: --missing round 1 (driver)
 - 4 events missing (previous states {'COMPLETED': 998, 'FAILED': 2, 'TIMEOUT_full': 0}): array 55670878, 16G / 48:00:00 / qos avery-b, seed group 2.
+
+## 2026-12-14 13:31:14 — submit_bib.py BIB digi+reco
+- commit: `54f9bf1aaf96f24495466ab6abf535b5cb966e03` (clean)
+- params: `--bib 1666 -e 500 --first-event 1000 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfH_bb_pt100to200_lhe_v3p3_bib1666_ccnotag`: array 55703328 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfH_bb_pt100to200_lhe_v3p3_bib1666_ccnotag/`
