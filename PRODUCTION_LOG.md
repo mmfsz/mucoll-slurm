@@ -1412,3 +1412,12 @@ a red flag, not good news.
 - params: `--bib 1666 -e 500 --first-event 1000 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `vbfW_qq_pt100to200_lhe_v3p3_bib1666_ccnotag`: array 56017217 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-19 12:09:15 — submit_bib.py BIB digi+reco
+- commit: `39ce1ee5506506037a358330d3b4e6bd72a84a28` (clean)
+- params: `--bib 1666 -e 2000 --first-event 0 --events-per-job 1 --split --tagveto-coning --mem 48G --cpus 2 --missing 1`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag`: array 56040029 (47 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-19 12:09 — v3.3 VBF vbfZ_qq_pt0to100_lhe_v3p3_bib1666_ccnotag: --missing round 1 (driver)
+- 47 events missing (previous states {'COMPLETED': 1953, 'OUT_OF_MEMORY': 37, 'TIMEOUT': 8, 'FAILED': 2, 'TIMEOUT_full': 0}): array 56040029, 48G / 96:00:00 / qos avery-b, seed group 1.
