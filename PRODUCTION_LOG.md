@@ -1406,3 +1406,9 @@ a red flag, not good news.
 - params: `--bib 1666 -e 500 --first-event 500 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
 - production:
   - `vbfW_qq_pt100to200_lhe_v3p3_bib1666_ccnotag`: array 55971383 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p3_bib1666_ccnotag/`
+
+## 2026-12-19 06:51:59 — submit_bib.py BIB digi+reco
+- commit: `58ae367f64d80d5b1b0e0fa9cb43d5f401f116a0` (clean)
+- params: `--bib 1666 -e 500 --first-event 1000 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfW_qq_pt100to200_lhe_v3p3_bib1666_ccnotag`: array 56017217 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfW_qq_pt100to200_lhe_v3p3_bib1666_ccnotag/`
