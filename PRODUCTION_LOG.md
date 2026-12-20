@@ -1436,3 +1436,9 @@ a red flag, not good news.
 
 ## 2026-12-20 05:06 — v3.3 VBF vbfW_qq_pt0to100_lhe_v3p3_bib1666_ccnotag: --missing round 1 (driver)
 - 27 events missing (previous states {'COMPLETED': 1973, 'OUT_OF_MEMORY': 23, 'TIMEOUT': 1, 'NODE_FAIL': 3, 'TIMEOUT_full': 0}): array 56129088, 48G / 96:00:00 / qos avery-b, seed group 1.
+
+## 2026-12-20 08:37:23 — submit_bib.py BIB digi+reco
+- commit: `aa29ede09a577b478a7441ed4b76556737b57167` (clean)
+- params: `--bib 1666 -e 500 --first-event 0 --events-per-job 1 --split --tagveto-coning --mem 32G --cpus 2 --seed-group 2`  (BIB `/blue/avery/share/mucol/bib/BIB_v9`, SIM `v3p1` reused)
+- production:
+  - `vbfZ_qq_pt100to200_lhe_v3p3_bib1666_ccnotag`: array 56139167 (500 tasks) → `/cmsuf/data/store/user/mmazza/mucoll/samples/vbfZ_qq_pt100to200_lhe_v3p3_bib1666_ccnotag/`
